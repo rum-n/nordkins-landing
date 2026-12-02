@@ -55,10 +55,11 @@ const CTA: React.FC = () => {
     <section id="contact" className="cta-section">
       <div className="cta-panel">
         <div className="cta-copy">
-          <p className="cta-kicker">{t.header.nav.contact}</p>
+          <p className="cta-kicker">{t.cta.kicker}</p>
           <h2>{t.cta.title}</h2>
-          <p>{t.cta.description}</p>
+          <p className="cta-description">{t.cta.description}</p>
         </div>
+
         <form className="cta-form" onSubmit={handleSubmit}>
           <input
             type="hidden"
@@ -68,16 +69,28 @@ const CTA: React.FC = () => {
             autoComplete="off"
           />
 
-          <label className="cta-field">
-            <span>{t.cta.nameLabel}</span>
-            <input
-              name="name"
-              type="text"
-              required
-              autoComplete="name"
-              placeholder={t.cta.namePlaceholder}
-            />
-          </label>
+          <div className="cta-row">
+            <label className="cta-field">
+              <span>{t.cta.nameLabel}</span>
+              <input
+                name="name"
+                type="text"
+                required
+                autoComplete="name"
+                placeholder={t.cta.namePlaceholder}
+              />
+            </label>
+
+            <label className="cta-field">
+              <span>{t.cta.organizationLabel}</span>
+              <input
+                name="organization"
+                type="text"
+                autoComplete="organization"
+                placeholder={t.cta.organizationPlaceholder}
+              />
+            </label>
+          </div>
 
           <label className="cta-field">
             <span>{t.cta.emailFieldLabel}</span>
@@ -105,48 +118,49 @@ const CTA: React.FC = () => {
           </button>
 
           {status ? (
-            <p className={`cta-status cta-status-${status.type}`}>
+            <p
+              className={`cta-status cta-status-${status.type}`}
+              role="status"
+              aria-live="polite"
+            >
               {status.message}
             </p>
           ) : null}
-
-          {/* <p className="cta-email">{t.cta.emailLabel}</p> */}
         </form>
       </div>
 
       <style>{`
-        .cta-section {
-          padding: 0;
-        }
-
         .cta-panel {
           display: grid;
-          grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
-          gap: 2rem;
-          padding: 2.5rem;
-          background: var(--color-brand);
-          color: white;
+          grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+          gap: 3rem;
+          padding: 3rem;
+          background: var(--color-surface-strong);
+          border: 1px solid var(--color-border);
+          border-top: 3px solid var(--color-accent);
           box-shadow: var(--shadow-soft);
         }
 
         .cta-kicker {
-          font-size: 0.82rem;
-          letter-spacing: 0.14em;
+          font-size: 0.78rem;
+          letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: rgba(255, 255, 255, 0.72);
+          color: var(--color-accent);
           font-weight: 700;
-          margin-bottom: 0.9rem;
+          margin-bottom: 1rem;
         }
 
         .cta-copy h2 {
-          font-size: clamp(1.9rem, 4vw, 3rem);
-          margin-bottom: 1rem;
-          line-height: 1.15;
+          font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+          margin-bottom: 1.1rem;
+          line-height: 1.16;
+          color: var(--color-brand);
+          max-width: 18ch;
         }
 
-        .cta-copy p {
-          max-width: 62ch;
-          color: rgba(255, 255, 255, 0.82);
+        .cta-description {
+          max-width: 46ch;
+          color: var(--color-muted);
           line-height: 1.8;
         }
 
@@ -157,40 +171,48 @@ const CTA: React.FC = () => {
           gap: 1rem;
         }
 
+        .cta-row {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1rem;
+          width: 100%;
+        }
+
         .cta-field {
           width: 100%;
           display: flex;
           flex-direction: column;
-          gap: 0.45rem;
+          gap: 0.4rem;
         }
 
         .cta-field span {
-          font-size: 0.88rem;
+          font-size: 0.82rem;
           font-weight: 700;
-          color: rgba(255, 255, 255, 0.82);
+          letter-spacing: 0.04em;
+          color: var(--color-brand);
         }
 
         .cta-field input,
         .cta-field textarea {
           width: 100%;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          background: rgba(255, 255, 255, 0.12);
-          color: white;
-          padding: 0.9rem 1rem;
+          border: 1px solid var(--color-border);
+          background: var(--color-page);
+          color: var(--color-ink);
+          padding: 0.8rem 0.9rem;
           font: inherit;
           resize: vertical;
         }
 
         .cta-field input::placeholder,
         .cta-field textarea::placeholder {
-          color: rgba(255, 255, 255, 0.56);
+          color: #8a95a3;
         }
 
         .cta-field input:focus,
         .cta-field textarea:focus {
-          outline: 2px solid rgba(255, 255, 255, 0.4);
+          outline: 2px solid var(--color-accent);
           outline-offset: 2px;
-          border-color: rgba(255, 255, 255, 0.4);
+          border-color: var(--color-accent);
         }
 
         .cta-button {
@@ -198,18 +220,17 @@ const CTA: React.FC = () => {
           align-items: center;
           justify-content: center;
           min-height: 3rem;
-          padding: 0.85rem 1.3rem;
-          background: var(--color-accent);
-          color: white;
+          padding: 0.85rem 1.5rem;
+          background: var(--color-brand);
+          color: #ffffff;
           font-weight: 700;
-          border-radius: 999px;
-          border: 0;
-          cursor: pointer;
+          border: 1px solid var(--color-brand);
+          margin-top: 0.25rem;
         }
 
-        .cta-button:hover {
-          color: white;
-          opacity: 0.92;
+        .cta-button:hover:not(:disabled) {
+          background: var(--color-brand-soft);
+          border-color: var(--color-brand-soft);
         }
 
         .cta-button:disabled {
@@ -224,17 +245,13 @@ const CTA: React.FC = () => {
         }
 
         .cta-status-success {
-          color: rgba(255, 255, 255, 0.9);
+          color: var(--color-positive);
+          font-weight: 600;
         }
 
         .cta-status-error {
-          color: #ffd8d8;
-        }
-
-        .cta-email {
-          color: rgba(255, 255, 255, 0.82);
-          font-weight: 500;
-          margin: 0;
+          color: var(--color-negative);
+          font-weight: 600;
         }
 
         .cta-botcheck {
@@ -244,7 +261,16 @@ const CTA: React.FC = () => {
         @media (max-width: 900px) {
           .cta-panel {
             grid-template-columns: 1fr;
+            gap: 2rem;
             padding: 2rem 1.5rem;
+          }
+
+          .cta-copy h2 {
+            max-width: none;
+          }
+
+          .cta-row {
+            grid-template-columns: 1fr;
           }
         }
       `}</style>

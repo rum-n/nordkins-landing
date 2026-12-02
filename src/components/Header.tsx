@@ -14,8 +14,10 @@ const Header: React.FC = () => {
 
         <div className="header-actions">
           <nav className="site-nav" aria-label="Primary">
+            <a href="#model">{t.header.nav.model}</a>
             <a href="#services">{t.header.nav.services}</a>
             <a href="#work">{t.header.nav.work}</a>
+            <a href="#pricing">{t.header.nav.pricing}</a>
             <a href="#contact">{t.header.nav.contact}</a>
           </nav>
 
@@ -23,6 +25,7 @@ const Header: React.FC = () => {
             <button
               type="button"
               className={language === "en" ? "is-active" : ""}
+              aria-pressed={language === "en"}
               onClick={() => setLanguage("en")}
             >
               {t.header.language.en}
@@ -30,6 +33,7 @@ const Header: React.FC = () => {
             <button
               type="button"
               className={language === "de" ? "is-active" : ""}
+              aria-pressed={language === "de"}
               onClick={() => setLanguage("de")}
             >
               {t.header.language.de}
@@ -84,7 +88,7 @@ const Header: React.FC = () => {
         }
 
         .brand-descriptor {
-          font-size: 0.82rem;
+          font-size: 0.8rem;
           color: var(--color-muted);
           letter-spacing: 0.04em;
           text-transform: uppercase;
@@ -98,12 +102,13 @@ const Header: React.FC = () => {
 
         .site-nav {
           display: flex;
-          gap: 1.4rem;
+          gap: 1.3rem;
         }
 
         .site-nav a {
-          font-size: 0.94rem;
+          font-size: 0.92rem;
           color: var(--color-muted);
+          white-space: nowrap;
         }
 
         .site-nav a:hover {
@@ -126,8 +131,16 @@ const Header: React.FC = () => {
         }
 
         .language-switcher .is-active {
-          background: rgba(239, 226, 201, 0.82);
+          background: var(--color-accent-soft);
           color: var(--color-brand);
+          font-weight: 600;
+        }
+
+        @media (max-width: 1040px) {
+          .site-header-inner {
+            flex-wrap: wrap;
+            gap: 1rem;
+          }
         }
 
         @media (max-width: 768px) {
@@ -150,7 +163,7 @@ const Header: React.FC = () => {
 
           .site-nav {
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.8rem 1.1rem;
           }
         }
       `}</style>
